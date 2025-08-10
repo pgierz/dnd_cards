@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D&D Card Generator</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --dnd-brown: #8B4513;
+            --dnd-brown-hover: #A0522D;
+            --dnd-blue: #4A90E2;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--dnd-brown) 0%, var(--dnd-brown-hover) 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, rgba(139, 69, 19, 0.1) 0%, rgba(74, 144, 226, 0.1) 100%);
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+        
+        .search-card {
+            border: none;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-radius: 15px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .search-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+        }
+        
+        .example-card {
+            border: none;
+            border-radius: 15px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        
+        .example-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        
+        .btn-dnd {
+            background: linear-gradient(135deg, var(--dnd-brown) 0%, var(--dnd-brown-hover) 100%);
+            border: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-dnd:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.3);
+        }
+        
+        .btn-spell {
+            background: linear-gradient(135deg, var(--dnd-blue) 0%, #357abd 100%);
+            border: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-spell:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.3);
+        }
+        
+        .loading-spinner {
+            display: none;
+        }
+        
+        .badge-spell {
+            background: var(--dnd-blue);
+        }
+        
+        .badge-monster {
+            background: var(--dnd-brown);
+        }
+        
+        .search-results {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .result-item {
+            transition: all 0.2s ease;
+        }
+        
+        .result-item:hover {
+            background: rgba(74, 144, 226, 0.1);
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="bi bi-suit-spade-fill me-2"></i>
+                D&D Card Generator
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#search">
+                            <i class="bi bi-search me-1"></i>Search
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#examples">
+                            <i class="bi bi-grid-3x3-gap-fill me-1"></i>Examples
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero-section p-5 text-center mb-4">
+            <h1 class="display-4 fw-bold text-primary mb-3">
+                <i class="bi bi-suit-spade-fill text-warning me-3"></i>
+                D&D Playing Card Generator
+            </h1>
+            <p class="lead text-muted mb-4">Generate beautiful, playing-card sized stat blocks for D&D 5e spells and monsters</p>
+            <div class="row justify-content-center">
+                <div class="col-md-3 col-6 mb-2">
+                    <div class="text-center">
+                        <i class="bi bi-suit-spade-fill fs-2 text-primary mb-2"></i>
+                        <div class="small text-muted">Playing Card Size</div>
+                        <div class="fw-bold">2.5" × 3.5"</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-2">
+                    <div class="text-center">
+                        <i class="bi bi-filetype-pdf fs-2 text-danger mb-2"></i>
+                        <div class="small text-muted">PDF Download</div>
+                        <div class="fw-bold">Print Ready</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-2">
+                    <div class="text-center">
+                        <i class="bi bi-magic fs-2 text-info mb-2"></i>
+                        <div class="small text-muted">D&D 5e SRD</div>
+                        <div class="fw-bold">Official Data</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-2">
+                    <div class="text-center">
+                        <i class="bi bi-search fs-2 text-success mb-2"></i>
+                        <div class="small text-muted">Smart Search</div>
+                        <div class="fw-bold">Fast & Easy</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Section -->
+        <div id="search" class="card search-card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h2 class="card-title mb-0">
+                    <i class="bi bi-search me-2"></i>Search for Cards
+                </h2>
+            </div>
+            <div class="card-body p-4">
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <span class="input-group-text bg-light">
+                                <i class="bi bi-search"></i>
+                            </span>
+                            <input type="text" 
+                                   id="searchQuery" 
+                                   class="form-control form-control-lg" 
+                                   placeholder="Enter spell or monster name..."
+                                   aria-label="Search query">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <select id="cardType" class="form-select form-select-lg">
+                            <option value="spell">🔮 Spell</option>
+                            <option value="monster">🐉 Monster</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <button onclick="searchCards()" class="btn btn-dnd btn-lg w-100">
+                            <span class="search-text">
+                                <i class="bi bi-search me-2"></i>Search
+                            </span>
+                            <span class="loading-spinner">
+                                <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                                Searching...
+                            </span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="searchResults" class="search-results"></div>
+            </div>
+        </div>
+
+        <!-- Examples Section -->
+        <div id="examples" class="mb-5">
+            <h2 class="text-center mb-4">
+                <i class="bi bi-grid-3x3-gap-fill me-2"></i>Popular Examples
+            </h2>
+            <p class="text-center text-muted mb-4">Try these popular spells and monsters to get started</p>
+            
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="card example-card h-100">
+                        <div class="card-header bg-primary text-white text-center">
+                            <h3 class="card-title mb-0">
+                                <i class="bi bi-magic me-2"></i>Popular Spells
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex flex-wrap gap-2 justify-content-center">
+                                <a href="/spell/fireball" class="btn btn-spell btn-sm">
+                                    <i class="bi bi-fire me-1"></i>Fireball
+                                </a>
+                                <a href="/spell/fireball/pdf" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-filetype-pdf me-1"></i>PDF
+                                </a>
+                                
+                                <a href="/spell/magic-missile" class="btn btn-spell btn-sm">
+                                    <i class="bi bi-arrow-up me-1"></i>Magic Missile
+                                </a>
+                                <a href="/spell/magic-missile/pdf" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-filetype-pdf me-1"></i>PDF
+                                </a>
+                                
+                                <a href="/spell/cure-wounds" class="btn btn-spell btn-sm">
+                                    <i class="bi bi-heart-pulse me-1"></i>Cure Wounds
+                                </a>
+                                <a href="/spell/cure-wounds/pdf" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-filetype-pdf me-1"></i>PDF
+                                </a>
+                                
+                                <a href="/spell/shield" class="btn btn-spell btn-sm">
+                                    <i class="bi bi-shield-check me-1"></i>Shield
+                                </a>
+                                <a href="/spell/shield/pdf" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-filetype-pdf me-1"></i>PDF
+                                </a>
+                                
+                                <a href="/spell/lightning-bolt" class="btn btn-spell btn-sm">
+                                    <i class="bi bi-lightning me-1"></i>Lightning Bolt
+                                </a>
+                                <a href="/spell/lightning-bolt/pdf" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-filetype-pdf me-1"></i>PDF
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="card example-card h-100">
+                        <div class="card-header bg-warning text-dark text-center">
+                            <h3 class="card-title mb-0">
+                                <i class="bi bi-dragon me-2"></i>Popular Monsters
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex flex-wrap gap-2 justify-content-center">
+                                <a href="/monster/ancient-red-dragon" class="btn btn-dnd btn-sm">
+                                    <i class="bi bi-fire me-1"></i>Ancient Red Dragon
+                                </a>
+                                <a href="/monster/ancient-red-dragon/pdf" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-filetype-pdf me-1"></i>PDF
+                                </a>
+                                
+                                <a href="/monster/goblin" class="btn btn-dnd btn-sm">
+                                    <i class="bi bi-person-fill me-1"></i>Goblin
+                                </a>
+                                <a href="/monster/goblin/pdf" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-filetype-pdf me-1"></i>PDF
+                                </a>
+                                
+                                <a href="/monster/owlbear" class="btn btn-dnd btn-sm">
+                                    <i class="bi bi-emoji-sunglasses me-1"></i>Owlbear
+                                </a>
+                                <a href="/monster/owlbear/pdf" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-filetype-pdf me-1"></i>PDF
+                                </a>
+                                
+                                <a href="/monster/beholder" class="btn btn-dnd btn-sm">
+                                    <i class="bi bi-eye me-1"></i>Beholder
+                                </a>
+                                <a href="/monster/beholder/pdf" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-filetype-pdf me-1"></i>PDF
+                                </a>
+                                
+                                <a href="/monster/tarrasque" class="btn btn-dnd btn-sm">
+                                    <i class="bi bi-exclamation-triangle me-1"></i>Tarrasque
+                                </a>
+                                <a href="/monster/tarrasque/pdf" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-filetype-pdf me-1"></i>PDF
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="card border-info mb-4">
+            <div class="card-body text-center">
+                <h5 class="card-title text-info">
+                    <i class="bi bi-info-circle me-2"></i>How to Use
+                </h5>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="badge bg-info text-white mb-2 fs-6">1</div>
+                        <p class="small mb-0">Click any card name to view it in your browser</p>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="badge bg-info text-white mb-2 fs-6">2</div>
+                        <p class="small mb-0">Click PDF buttons to download printable cards</p>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="badge bg-info text-white mb-2 fs-6">3</div>
+                        <p class="small mb-0">Search for any D&D 5e spell or monster</p>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col">
+                        <p class="small text-muted mb-0">
+                            <strong>Direct URL Examples:</strong> 
+                            <code class="bg-light p-1 rounded">/spell/fireball/pdf</code> or 
+                            <code class="bg-light p-1 rounded">/monster/goblin/pdf</code>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        function searchCards() {
+            const query = document.getElementById('searchQuery').value;
+            const type = document.getElementById('cardType').value;
+            
+            if (!query.trim()) {
+                showAlert('Please enter a search term', 'warning');
+                return;
+            }
+            
+            // Show loading state
+            const searchBtn = document.querySelector('[onclick="searchCards()"]');
+            const searchText = searchBtn.querySelector('.search-text');
+            const loadingSpinner = searchBtn.querySelector('.loading-spinner');
+            
+            searchText.style.display = 'none';
+            loadingSpinner.style.display = 'inline';
+            searchBtn.disabled = true;
+            
+            fetch(`/search?q=${encodeURIComponent(query)}&type=${type}`)
+                .then(response => response.json())
+                .then(data => {
+                    displaySearchResults(data, type);
+                })
+                .catch(error => {
+                    console.error('Search error:', error);
+                    showAlert('Search failed. Please try again.', 'danger');
+                })
+                .finally(() => {
+                    // Hide loading state
+                    searchText.style.display = 'inline';
+                    loadingSpinner.style.display = 'none';
+                    searchBtn.disabled = false;
+                });
+        }
+        
+        function displaySearchResults(data, type) {
+            const resultsDiv = document.getElementById('searchResults');
+            
+            if (data.error) {
+                showAlert(`Error: ${data.error}`, 'danger');
+                resultsDiv.innerHTML = '';
+                return;
+            }
+            
+            if (!data.results || data.results.length === 0) {
+                resultsDiv.innerHTML = `
+                    <div class="alert alert-info" role="alert">
+                        <i class="bi bi-info-circle me-2"></i>
+                        No results found. Try a different search term.
+                    </div>
+                `;
+                return;
+            }
+            
+            const cardIcon = type === 'spell' ? 'bi-magic' : 'bi-dragon';
+            const cardColor = type === 'spell' ? 'primary' : 'warning';
+            const btnClass = type === 'spell' ? 'btn-spell' : 'btn-dnd';
+            
+            let html = `
+                <div class="alert alert-success" role="alert">
+                    <i class="bi bi-check-circle me-2"></i>
+                    Found ${data.results.length} ${type}(s) matching "${document.getElementById('searchQuery').value}"
+                </div>
+                <div class="row g-3">
+            `;
+            
+            data.results.forEach(item => {
+                const index = item.index;
+                const name = item.name;
+                html += `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 result-item">
+                            <div class="card-body text-center">
+                                <h6 class="card-title">
+                                    <i class="bi ${cardIcon} text-${cardColor} me-1"></i>
+                                    ${name}
+                                </h6>
+                                <div class="btn-group-vertical w-100" role="group">
+                                    <a href="/${type}/${index}" class="btn ${btnClass} btn-sm">
+                                        <i class="bi bi-eye me-1"></i>View Card
+                                    </a>
+                                    <a href="/${type}/${index}/pdf" class="btn btn-outline-danger btn-sm">
+                                        <i class="bi bi-filetype-pdf me-1"></i>Download PDF
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            resultsDiv.innerHTML = html;
+        }
+        
+        function showAlert(message, type) {
+            const alertsContainer = document.getElementById('searchResults');
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+            alertDiv.innerHTML = `
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            alertsContainer.innerHTML = '';
+            alertsContainer.appendChild(alertDiv);
+            
+            // Auto-dismiss after 5 seconds
+            setTimeout(() => {
+                if (alertDiv.parentNode) {
+                    const bsAlert = new bootstrap.Alert(alertDiv);
+                    bsAlert.close();
+                }
+            }, 5000);
+        }
+        
+        // Enhanced search functionality
+        document.getElementById('searchQuery').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchCards();
+            }
+        });
+        
+        // Add smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Initialize tooltips (if any are added in the future)
+        document.addEventListener('DOMContentLoaded', function() {
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
+    </script>
+</body>
+</html>

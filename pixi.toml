@@ -1,0 +1,15 @@
+[workspace]
+authors = ["Paul Gierz <pgierz@mac.com>"]
+channels = ["conda-forge"]
+name = "dnd_cards"
+platforms = ["osx-arm64"]
+version = "0.1.0"
+
+[tasks]
+run = "python app.py"
+test = "python test_api.py"
+
+[dependencies]
+flask = ">=3.1.1,<4"
+requests = ">=2.32.4,<3"
+weasyprint = ">=62.3,<63"

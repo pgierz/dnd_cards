@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ monster.name }} - Monster Card</title>
+    <style>
+        @page {
+            size: 2.5in 3.5in;
+            margin: 0.1in;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 8pt;
+            margin: 0;
+            padding: 0;
+            width: 2.3in;
+            height: 3.3in;
+            overflow: hidden;
+        }
+        
+        .card {
+            border: 2px solid #8B4513;
+            border-radius: 8px;
+            padding: 0.1in;
+            height: 100%;
+            box-sizing: border-box;
+            background: linear-gradient(135deg, #f5f5dc 0%, #fff8dc 100%);
+        }
+        
+        .card-header {
+            text-align: center;
+            border-bottom: 1px solid #8B4513;
+            padding-bottom: 2px;
+            margin-bottom: 4px;
+        }
+        
+        .card-title {
+            font-size: 9pt;
+            font-weight: bold;
+            margin: 0;
+            color: #8B4513;
+        }
+        
+        .card-subtitle {
+            font-size: 6pt;
+            font-style: italic;
+            margin: 0;
+            color: #666;
+        }
+        
+        .card-content {
+            font-size: 6pt;
+            line-height: 1.1;
+        }
+        
+        .stat-block {
+            margin: 1px 0;
+        }
+        
+        .stat-name {
+            font-weight: bold;
+            color: #8B4513;
+        }
+        
+        .ac-hp {
+            display: flex;
+            justify-content: space-between;
+            margin: 2px 0;
+        }
+        
+        .abilities {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1px;
+            margin: 2px 0;
+            font-size: 5pt;
+            text-align: center;
+        }
+        
+        .ability {
+            border: 1px solid #ccc;
+            padding: 1px;
+        }
+        
+        .ability-name {
+            font-weight: bold;
+            font-size: 4pt;
+        }
+        
+        .ability-score {
+            font-weight: bold;
+        }
+        
+        .ability-mod {
+            font-size: 4pt;
+            color: #666;
+        }
+        
+        .cr-badge {
+            background: #8B4513;
+            color: white;
+            padding: 1px 3px;
+            border-radius: 2px;
+            font-size: 5pt;
+            font-weight: bold;
+        }
+        
+        .actions {
+            margin-top: 3px;
+            font-size: 5pt;
+        }
+        
+        .action-title {
+            font-weight: bold;
+            color: #8B4513;
+            border-bottom: 1px solid #ccc;
+            margin: 2px 0 1px 0;
+        }
+        
+        @media screen {
+            body {
+                background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+                padding: 20px;
+                width: auto;
+                height: auto;
+                min-height: 100vh;
+            }
+            .card {
+                width: 2.5in;
+                height: 3.5in;
+                margin: 0 auto;
+                box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            }
+            .action-buttons {
+                text-align: center;
+                margin: 30px 0;
+            }
+            .btn-custom {
+                margin: 0 10px;
+                padding: 12px 24px;
+                border-radius: 8px;
+                text-decoration: none;
+                font-weight: 500;
+                transition: all 0.3s ease;
+                display: inline-block;
+            }
+            .btn-monster {
+                background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+                color: white;
+            }
+            .btn-monster:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(139, 69, 19, 0.3);
+                color: white;
+            }
+            .btn-home {
+                background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+                color: white;
+            }
+            .btn-home:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(108, 117, 125, 0.3);
+                color: white;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">{{ monster.name }}</div>
+            <div class="card-subtitle">
+                {{ monster.size }} {{ monster.type }}
+                {% if monster.subtype %}, {{ monster.subtype }}{% endif %}
+                {% if monster.alignment %} ({{ monster.alignment }}){% endif %}
+            </div>
+        </div>
+        
+        <div class="card-content">
+            <div class="ac-hp">
+                <div><span class="stat-name">AC:</span> {{ monster.armor_class[0].value if monster.armor_class else 'N/A' }}</div>
+                <div><span class="stat-name">HP:</span> {{ monster.hit_points }} ({{ monster.hit_points_roll }})</div>
+            </div>
+            
+            <div class="stat-block">
+                <span class="stat-name">Speed:</span>
+                {% for speed_type, speed_value in monster.speed.items() %}
+                    {{ speed_type }} {{ speed_value }}{% if not loop.last %}, {% endif %}
+                {% endfor %}
+            </div>
+            
+            <div class="abilities">
+                <div class="ability">
+                    <div class="ability-name">STR</div>
+                    <div class="ability-score">{{ monster.strength }}</div>
+                    <div class="ability-mod">({{ ((monster.strength - 10) // 2)|int if (monster.strength - 10) >= 0 else ((monster.strength - 11) // 2)|int }})</div>
+                </div>
+                <div class="ability">
+                    <div class="ability-name">DEX</div>
+                    <div class="ability-score">{{ monster.dexterity }}</div>
+                    <div class="ability-mod">({{ ((monster.dexterity - 10) // 2)|int if (monster.dexterity - 10) >= 0 else ((monster.dexterity - 11) // 2)|int }})</div>
+                </div>
+                <div class="ability">
+                    <div class="ability-name">CON</div>
+                    <div class="ability-score">{{ monster.constitution }}</div>
+                    <div class="ability-mod">({{ ((monster.constitution - 10) // 2)|int if (monster.constitution - 10) >= 0 else ((monster.constitution - 11) // 2)|int }})</div>
+                </div>
+                <div class="ability">
+                    <div class="ability-name">INT</div>
+                    <div class="ability-score">{{ monster.intelligence }}</div>
+                    <div class="ability-mod">({{ ((monster.intelligence - 10) // 2)|int if (monster.intelligence - 10) >= 0 else ((monster.intelligence - 11) // 2)|int }})</div>
+                </div>
+                <div class="ability">
+                    <div class="ability-name">WIS</div>
+                    <div class="ability-score">{{ monster.wisdom }}</div>
+                    <div class="ability-mod">({{ ((monster.wisdom - 10) // 2)|int if (monster.wisdom - 10) >= 0 else ((monster.wisdom - 11) // 2)|int }})</div>
+                </div>
+                <div class="ability">
+                    <div class="ability-name">CHA</div>
+                    <div class="ability-score">{{ monster.charisma }}</div>
+                    <div class="ability-mod">({{ ((monster.charisma - 10) // 2)|int if (monster.charisma - 10) >= 0 else ((monster.charisma - 11) // 2)|int }})</div>
+                </div>
+            </div>
+            
+            {% if monster.proficiencies %}
+            <div class="stat-block">
+                <span class="stat-name">Skills:</span>
+                {% for prof in monster.proficiencies %}
+                    {{ prof.proficiency.name.replace('Skill: ', '') }} +{{ prof.value }}{% if not loop.last %}, {% endif %}
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            {% if monster.damage_resistances %}
+            <div class="stat-block">
+                <span class="stat-name">Resistances:</span> {{ monster.damage_resistances|join(', ') }}
+            </div>
+            {% endif %}
+            
+            {% if monster.damage_immunities %}
+            <div class="stat-block">
+                <span class="stat-name">Immunities:</span> {{ monster.damage_immunities|join(', ') }}
+            </div>
+            {% endif %}
+            
+            {% if monster.senses %}
+            <div class="stat-block">
+                <span class="stat-name">Senses:</span>
+                {% for sense, value in monster.senses.items() %}
+                    {{ sense }} {{ value }}{% if not loop.last %}, {% endif %}
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <div class="stat-block">
+                <span class="stat-name">CR:</span> 
+                <span class="cr-badge">{{ monster.challenge_rating }}</span>
+                ({{ monster.xp }} XP)
+            </div>
+            
+            {% if monster.special_abilities %}
+            <div class="actions">
+                <div class="action-title">Special Abilities</div>
+                {% for ability in monster.special_abilities[:2] %}
+                <div style="margin: 1px 0;">
+                    <strong>{{ ability.name }}.</strong> {{ ability.desc }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            {% if monster.actions %}
+            <div class="actions">
+                <div class="action-title">Actions</div>
+                {% for action in monster.actions[:3] %}
+                <div style="margin: 1px 0;">
+                    <strong>{{ action.name }}.</strong> {{ action.desc }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="action-buttons">
+        <a href="/monster/{{ monster.index }}/pdf" class="btn-custom btn-monster">
+            📄 Download PDF
+        </a>
+        <a href="/" class="btn-custom btn-home">
+            🏠 Back to Home
+        </a>
+    </div>
+</body>
+</html>
