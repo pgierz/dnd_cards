@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ background.name }} - Background Card</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --dnd-brown: #8B4513;
+            --dnd-blue: #4A90E2;
+            --dnd-navy: #1E3A8A;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        
+        .background-card {
+            max-width: 600px;
+            margin: 0 auto;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--dnd-blue) 0%, var(--dnd-navy) 100%);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .background-title {
+            font-size: 1.75rem;
+            font-weight: bold;
+            margin: 0;
+        }
+        
+        .background-subtitle {
+            font-style: italic;
+            opacity: 0.9;
+            margin: 0.5rem 0 0 0;
+        }
+        
+        .description-section {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--dnd-blue);
+        }
+        
+        .section-title {
+            color: var(--dnd-blue);
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .proficiency-item {
+            background: rgba(74, 144, 226, 0.1);
+            border: 1px solid rgba(74, 144, 226, 0.3);
+            border-radius: 5px;
+            padding: 0.25rem 0.5rem;
+            margin: 0.25rem;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+        
+        .equipment-item {
+            background: rgba(30, 58, 138, 0.1);
+            border-left: 4px solid var(--dnd-navy);
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .equipment-name {
+            font-weight: bold;
+            color: var(--dnd-navy);
+            margin-bottom: 0.25rem;
+        }
+        
+        .feature-section {
+            background: rgba(74, 144, 226, 0.1);
+            border: 1px solid rgba(74, 144, 226, 0.3);
+            border-radius: 5px;
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+        }
+        
+        .btn-download {
+            background: linear-gradient(135deg, var(--dnd-blue) 0%, var(--dnd-navy) 100%);
+            border: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center mb-3">
+            <div class="col-auto">
+                <a href="/" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Back to Home
+                </a>
+                <a href="/background/{{ background.index }}/pdf" class="btn btn-download text-white ms-2">
+                    <i class="bi bi-filetype-pdf me-1"></i>Download PDF
+                </a>
+            </div>
+        </div>
+        
+        <div class="card background-card">
+            <div class="card-header">
+                <h1 class="background-title">{{ background.name }}</h1>
+                <p class="background-subtitle">Background</p>
+            </div>
+            
+            <div class="card-body">
+                {% if background.skill_proficiencies %}
+                <div class="description-section">
+                    <div class="section-title">Skill Proficiencies</div>
+                    <div>
+                        {% for skill in background.skill_proficiencies %}
+                        <span class="proficiency-item">{{ skill.name }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if background.tool_proficiencies %}
+                <div class="description-section">
+                    <div class="section-title">Tool Proficiencies</div>
+                    <div>
+                        {% for tool in background.tool_proficiencies %}
+                        <span class="proficiency-item">{{ tool.name }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if background.languages %}
+                <div class="description-section">
+                    <div class="section-title">Languages</div>
+                    <div>
+                        {% for language in background.languages %}
+                        <span class="proficiency-item">{{ language.name }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if background.language_options %}
+                <div class="description-section">
+                    <div class="section-title">Language Options</div>
+                    <p>Choose {{ background.language_options.choose }} from {{ background.language_options.from | length }} available languages.</p>
+                </div>
+                {% endif %}
+                
+                {% if background.starting_equipment %}
+                <div class="description-section">
+                    <div class="section-title">Starting Equipment</div>
+                    {% for equipment in background.starting_equipment %}
+                    <div class="equipment-item">
+                        <div class="equipment-name">{{ equipment.equipment.name }}</div>
+                        {% if equipment.quantity > 1 %}
+                        <div class="small text-muted">Quantity: {{ equipment.quantity }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                
+                {% if background.starting_equipment_options %}
+                <div class="description-section">
+                    <div class="section-title">Starting Equipment Options</div>
+                    {% for option_set in background.starting_equipment_options %}
+                    <div class="feature-section">
+                        <strong>Choose {{ option_set.choose }}:</strong>
+                        <ul class="mb-0 mt-2">
+                            {% for option in option_set.from %}
+                            <li>
+                                {% if option.equipment %}
+                                {{ option.equipment.name }}
+                                {% if option.quantity > 1 %} ({{ option.quantity }}){% endif %}
+                                {% elif option.equipment_option %}
+                                {{ option.equipment_option.equipment.name }}
+                                {% if option.equipment_option.quantity > 1 %} ({{ option.equipment_option.quantity }}){% endif %}
+                                {% endif %}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                
+                {% if background.feature %}
+                <div class="description-section">
+                    <div class="section-title">Feature: {{ background.feature.name }}</div>
+                    <div class="feature-section">
+                        {% for desc in background.feature.desc %}
+                        <p>{{ desc }}</p>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if background.personality_traits %}
+                <div class="description-section">
+                    <div class="section-title">Suggested Personality Traits</div>
+                    <div class="feature-section">
+                        <div><strong>Choose {{ background.personality_traits.choose }} or roll randomly:</strong></div>
+                        <ul class="mt-2 mb-0">
+                            {% for trait in background.personality_traits.from %}
+                            <li>{{ trait }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if background.ideals %}
+                <div class="description-section">
+                    <div class="section-title">Suggested Ideals</div>
+                    <div class="feature-section">
+                        <div><strong>Choose {{ background.ideals.choose }} or roll randomly:</strong></div>
+                        <ul class="mt-2 mb-0">
+                            {% for ideal in background.ideals.from %}
+                            <li>{{ ideal }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if background.bonds %}
+                <div class="description-section">
+                    <div class="section-title">Suggested Bonds</div>
+                    <div class="feature-section">
+                        <div><strong>Choose {{ background.bonds.choose }} or roll randomly:</strong></div>
+                        <ul class="mt-2 mb-0">
+                            {% for bond in background.bonds.from %}
+                            <li>{{ bond }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if background.flaws %}
+                <div class="description-section">
+                    <div class="section-title">Suggested Flaws</div>
+                    <div class="feature-section">
+                        <div><strong>Choose {{ background.flaws.choose }} or roll randomly:</strong></div>
+                        <ul class="mt-2 mb-0">
+                            {% for flaw in background.flaws.from %}
+                            <li>{{ flaw }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ equipment.name }} - Equipment Card</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --dnd-brown: #8B4513;
+            --dnd-brown-hover: #A0522D;
+            --dnd-orange: #FF8C00;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        
+        .equipment-card {
+            max-width: 500px;
+            margin: 0 auto;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--dnd-orange) 0%, #FF7F00 100%);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .equipment-title {
+            font-size: 1.75rem;
+            font-weight: bold;
+            margin: 0;
+        }
+        
+        .equipment-type {
+            font-style: italic;
+            opacity: 0.9;
+            margin: 0.5rem 0 0 0;
+        }
+        
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+        
+        .stat-label {
+            font-weight: bold;
+            color: var(--dnd-orange);
+        }
+        
+        .stat-value {
+            text-align: right;
+        }
+        
+        .description-section {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--dnd-orange);
+        }
+        
+        .section-title {
+            color: var(--dnd-orange);
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .equipment-property {
+            background: rgba(255, 140, 0, 0.1);
+            border: 1px solid rgba(255, 140, 0, 0.3);
+            border-radius: 5px;
+            padding: 0.25rem 0.5rem;
+            margin: 0.25rem;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+        
+        .btn-download {
+            background: linear-gradient(135deg, var(--dnd-orange) 0%, #FF7F00 100%);
+            border: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 140, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center mb-3">
+            <div class="col-auto">
+                <a href="/" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Back to Home
+                </a>
+                <a href="/equipment/{{ equipment.index }}/pdf" class="btn btn-download text-white ms-2">
+                    <i class="bi bi-filetype-pdf me-1"></i>Download PDF
+                </a>
+            </div>
+        </div>
+        
+        <div class="card equipment-card">
+            <div class="card-header">
+                <h1 class="equipment-title">{{ equipment.name }}</h1>
+                <p class="equipment-type">{{ equipment.equipment_category.name }}</p>
+            </div>
+            
+            <div class="card-body">
+                {% if equipment.cost %}
+                <div class="stat-row">
+                    <span class="stat-label">Cost</span>
+                    <span class="stat-value">{{ equipment.cost.quantity }} {{ equipment.cost.unit }}</span>
+                </div>
+                {% endif %}
+                
+                {% if equipment.weight %}
+                <div class="stat-row">
+                    <span class="stat-label">Weight</span>
+                    <span class="stat-value">{{ equipment.weight }} lb.</span>
+                </div>
+                {% endif %}
+                
+                {% if equipment.armor_category %}
+                <div class="stat-row">
+                    <span class="stat-label">Armor Category</span>
+                    <span class="stat-value">{{ equipment.armor_category }}</span>
+                </div>
+                {% endif %}
+                
+                {% if equipment.armor_class %}
+                <div class="stat-row">
+                    <span class="stat-label">Armor Class</span>
+                    <span class="stat-value">
+                        {{ equipment.armor_class.base }}
+                        {% if equipment.armor_class.dex_bonus %}
+                            + Dex modifier {% if equipment.armor_class.max_bonus %}(max {{ equipment.armor_class.max_bonus }}){% endif %}
+                        {% endif %}
+                    </span>
+                </div>
+                {% endif %}
+                
+                {% if equipment.str_minimum %}
+                <div class="stat-row">
+                    <span class="stat-label">Str Minimum</span>
+                    <span class="stat-value">{{ equipment.str_minimum }}</span>
+                </div>
+                {% endif %}
+                
+                {% if equipment.stealth_disadvantage %}
+                <div class="stat-row">
+                    <span class="stat-label">Stealth</span>
+                    <span class="stat-value text-danger">Disadvantage</span>
+                </div>
+                {% endif %}
+                
+                {% if equipment.damage %}
+                <div class="stat-row">
+                    <span class="stat-label">Damage</span>
+                    <span class="stat-value">{{ equipment.damage.damage_dice }} {{ equipment.damage.damage_type.name }}</span>
+                </div>
+                {% endif %}
+                
+                {% if equipment.range %}
+                <div class="stat-row">
+                    <span class="stat-label">Range</span>
+                    <span class="stat-value">{{ equipment.range.normal }}{% if equipment.range.long %}/{{ equipment.range.long }}{% endif %} ft.</span>
+                </div>
+                {% endif %}
+                
+                {% if equipment.weapon_category %}
+                <div class="stat-row">
+                    <span class="stat-label">Weapon Category</span>
+                    <span class="stat-value">{{ equipment.weapon_category }}</span>
+                </div>
+                {% endif %}
+                
+                {% if equipment.weapon_range %}
+                <div class="stat-row">
+                    <span class="stat-label">Weapon Range</span>
+                    <span class="stat-value">{{ equipment.weapon_range }}</span>
+                </div>
+                {% endif %}
+                
+                {% if equipment.properties %}
+                <div class="section-title mt-3">Properties</div>
+                <div>
+                    {% for property in equipment.properties %}
+                    <span class="equipment-property">{{ property.name }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                
+                {% if equipment.desc %}
+                <div class="description-section">
+                    <div class="section-title">Description</div>
+                    {% for desc in equipment.desc %}
+                    <p>{{ desc }}</p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                
+                {% if equipment.special %}
+                <div class="description-section">
+                    <div class="section-title">Special</div>
+                    {% for special in equipment.special %}
+                    <p>{{ special }}</p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

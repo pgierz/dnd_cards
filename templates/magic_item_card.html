@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ magic_item.name }} - Magic Item Card</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --dnd-brown: #8B4513;
+            --dnd-brown-hover: #A0522D;
+            --dnd-purple: #8A2BE2;
+            --dnd-gold: #FFD700;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        
+        .magic-item-card {
+            max-width: 500px;
+            margin: 0 auto;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+            border: 2px solid var(--dnd-gold);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--dnd-purple) 0%, #9932CC 100%);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .magic-item-title {
+            font-size: 1.75rem;
+            font-weight: bold;
+            margin: 0;
+        }
+        
+        .magic-item-type {
+            font-style: italic;
+            opacity: 0.9;
+            margin: 0.5rem 0 0 0;
+        }
+        
+        .rarity-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+        
+        .rarity-common {
+            background-color: #808080;
+            color: white;
+        }
+        
+        .rarity-uncommon {
+            background-color: #00FF00;
+            color: black;
+        }
+        
+        .rarity-rare {
+            background-color: #0080FF;
+            color: white;
+        }
+        
+        .rarity-very-rare {
+            background-color: #8000FF;
+            color: white;
+        }
+        
+        .rarity-legendary {
+            background-color: #FF8000;
+            color: white;
+        }
+        
+        .rarity-artifact {
+            background-color: #FFD700;
+            color: black;
+        }
+        
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+        
+        .stat-label {
+            font-weight: bold;
+            color: var(--dnd-purple);
+        }
+        
+        .stat-value {
+            text-align: right;
+        }
+        
+        .description-section {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--dnd-purple);
+        }
+        
+        .section-title {
+            color: var(--dnd-purple);
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .attunement-note {
+            background: rgba(138, 43, 226, 0.1);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            border-radius: 5px;
+            padding: 0.5rem;
+            margin: 0.5rem 0;
+            font-style: italic;
+            color: var(--dnd-purple);
+        }
+        
+        .btn-download {
+            background: linear-gradient(135deg, var(--dnd-purple) 0%, #9932CC 100%);
+            border: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center mb-3">
+            <div class="col-auto">
+                <a href="/" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Back to Home
+                </a>
+                <a href="/magic-items/{{ magic_item.index }}/pdf" class="btn btn-download text-white ms-2">
+                    <i class="bi bi-filetype-pdf me-1"></i>Download PDF
+                </a>
+            </div>
+        </div>
+        
+        <div class="card magic-item-card">
+            <div class="card-header">
+                <h1 class="magic-item-title">{{ magic_item.name }}</h1>
+                <p class="magic-item-type">{{ magic_item.equipment_category.name if magic_item.equipment_category else 'Wondrous Item' }}</p>
+                {% if magic_item.rarity %}
+                <div class="rarity-badge rarity-{{ magic_item.rarity.name.lower().replace(' ', '-') }}">
+                    {{ magic_item.rarity.name }}
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="card-body">
+                {% if magic_item.rarity %}
+                <div class="stat-row">
+                    <span class="stat-label">Rarity</span>
+                    <span class="stat-value">{{ magic_item.rarity.name }}</span>
+                </div>
+                {% endif %}
+                
+                {% if magic_item.equipment_category %}
+                <div class="stat-row">
+                    <span class="stat-label">Category</span>
+                    <span class="stat-value">{{ magic_item.equipment_category.name }}</span>
+                </div>
+                {% endif %}
+                
+                {% if magic_item.attunement %}
+                <div class="attunement-note">
+                    <i class="bi bi-lightning-charge me-1"></i>
+                    Requires attunement{{ ' by ' + magic_item.attunement if magic_item.attunement != true else '' }}
+                </div>
+                {% endif %}
+                
+                {% if magic_item.desc %}
+                <div class="description-section">
+                    <div class="section-title">Description</div>
+                    {% for desc in magic_item.desc %}
+                    <p>{{ desc }}</p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                
+                {% if magic_item.variant %}
+                <div class="description-section">
+                    <div class="section-title">Variant</div>
+                    <p>{{ magic_item.variant }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

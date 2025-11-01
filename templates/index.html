@@ -144,7 +144,7 @@
                 <i class="bi bi-suit-spade-fill text-warning me-3"></i>
                 D&D Playing Card Generator
             </h1>
-            <p class="lead text-muted mb-4">Generate beautiful, playing-card sized stat blocks for D&D 5e spells and monsters</p>
+            <p class="lead text-muted mb-4">Generate beautiful, playing-card sized stat blocks for all D&D 5e content: spells, monsters, equipment, classes, races, and more!</p>
             <div class="row justify-content-center">
                 <div class="col-md-3 col-6 mb-2">
                     <div class="text-center">
@@ -194,7 +194,7 @@
                             <input type="text" 
                                    id="searchQuery" 
                                    class="form-control form-control-lg" 
-                                   placeholder="Enter spell or monster name..."
+                                   placeholder="Enter search term..."
                                    aria-label="Search query">
                         </div>
                     </div>
@@ -202,6 +202,12 @@
                         <select id="cardType" class="form-select form-select-lg">
                             <option value="spell">🔮 Spell</option>
                             <option value="monster">🐉 Monster</option>
+                            <option value="equipment">⚔️ Equipment</option>
+                            <option value="magic-item">✨ Magic Item</option>
+                            <option value="class">🛡️ Class</option>
+                            <option value="race">👥 Race</option>
+                            <option value="background">📚 Background</option>
+                            <option value="feat">💪 Feat</option>
                         </select>
                     </div>
                     <div class="col-md-3">
@@ -324,6 +330,116 @@
                         </div>
                     </div>
                 </div>
+                
+                <!-- New card types row -->
+                <div class="col-lg-4 mb-4">
+                    <div class="card example-card h-100">
+                        <div class="card-header bg-success text-white text-center">
+                            <h3 class="card-title mb-0">
+                                <i class="bi bi-gear-fill me-2"></i>Equipment & Items
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex flex-wrap gap-2 justify-content-center">
+                                <a href="/equipment/longsword" class="btn btn-success btn-sm">
+                                    <i class="bi bi-sword me-1"></i>Longsword
+                                </a>
+                                <a href="/equipment/longsword/pdf" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-filetype-pdf me-1"></i>PDF
+                                </a>
+                                
+                                <a href="/equipment/plate" class="btn btn-success btn-sm">
+                                    <i class="bi bi-shield me-1"></i>Plate Armor
+                                </a>
+                                <a href="/equipment/plate/pdf" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-filetype-pdf me-1"></i>PDF
+                                </a>
+                                
+                                <a href="/magic-items/bag-of-holding" class="btn btn-success btn-sm">
+                                    <i class="bi bi-handbag me-1"></i>Bag of Holding
+                                </a>
+                                <a href="/magic-items/bag-of-holding/pdf" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-filetype-pdf me-1"></i>PDF
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <div class="card example-card h-100">
+                        <div class="card-header bg-info text-white text-center">
+                            <h3 class="card-title mb-0">
+                                <i class="bi bi-person-badge me-2"></i>Classes & Races
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex flex-wrap gap-2 justify-content-center">
+                                <a href="/class/fighter" class="btn btn-info btn-sm">
+                                    <i class="bi bi-shield-check me-1"></i>Fighter
+                                </a>
+                                <a href="/class/fighter/pdf" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-filetype-pdf me-1"></i>PDF
+                                </a>
+                                
+                                <a href="/class/wizard" class="btn btn-info btn-sm">
+                                    <i class="bi bi-book me-1"></i>Wizard
+                                </a>
+                                <a href="/class/wizard/pdf" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-filetype-pdf me-1"></i>PDF
+                                </a>
+                                
+                                <a href="/race/human" class="btn btn-info btn-sm">
+                                    <i class="bi bi-people me-1"></i>Human
+                                </a>
+                                <a href="/race/human/pdf" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-filetype-pdf me-1"></i>PDF
+                                </a>
+                                
+                                <a href="/race/elf" class="btn btn-info btn-sm">
+                                    <i class="bi bi-tree me-1"></i>Elf
+                                </a>
+                                <a href="/race/elf/pdf" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-filetype-pdf me-1"></i>PDF
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <div class="card example-card h-100">
+                        <div class="card-header bg-secondary text-white text-center">
+                            <h3 class="card-title mb-0">
+                                <i class="bi bi-journal-text me-2"></i>Backgrounds & Feats
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex flex-wrap gap-2 justify-content-center">
+                                <a href="/background/acolyte" class="btn btn-secondary btn-sm">
+                                    <i class="bi bi-book-half me-1"></i>Acolyte
+                                </a>
+                                <a href="/background/acolyte/pdf" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-filetype-pdf me-1"></i>PDF
+                                </a>
+                                
+                                <a href="/background/criminal" class="btn btn-secondary btn-sm">
+                                    <i class="bi bi-mask me-1"></i>Criminal
+                                </a>
+                                <a href="/background/criminal/pdf" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-filetype-pdf me-1"></i>PDF
+                                </a>
+                                
+                                <a href="/feat/grappler" class="btn btn-secondary btn-sm">
+                                    <i class="bi bi-hand-thumbs-up me-1"></i>Grappler
+                                </a>
+                                <a href="/feat/grappler/pdf" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-filetype-pdf me-1"></i>PDF
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -344,7 +460,7 @@
                     </div>
                     <div class="col-md-4 mb-3">
                         <div class="badge bg-info text-white mb-2 fs-6">3</div>
-                        <p class="small mb-0">Search for any D&D 5e spell or monster</p>
+                        <p class="small mb-0">Search for any D&D 5e content type</p>
                     </div>
                 </div>
                 <div class="row mt-3">
@@ -418,9 +534,22 @@
                 return;
             }
             
-            const cardIcon = type === 'spell' ? 'bi-magic' : 'bi-dragon';
-            const cardColor = type === 'spell' ? 'primary' : 'warning';
-            const btnClass = type === 'spell' ? 'btn-spell' : 'btn-dnd';
+            // Map card types to icons, colors, and button classes
+            const typeConfig = {
+                'spell': { icon: 'bi-magic', color: 'primary', btnClass: 'btn-spell' },
+                'monster': { icon: 'bi-dragon', color: 'warning', btnClass: 'btn-dnd' },
+                'equipment': { icon: 'bi-gear-fill', color: 'success', btnClass: 'btn-success' },
+                'magic-item': { icon: 'bi-stars', color: 'info', btnClass: 'btn-info' },
+                'class': { icon: 'bi-shield-check', color: 'danger', btnClass: 'btn-danger' },
+                'race': { icon: 'bi-people', color: 'success', btnClass: 'btn-success' },
+                'background': { icon: 'bi-journal-text', color: 'secondary', btnClass: 'btn-secondary' },
+                'feat': { icon: 'bi-trophy', color: 'warning', btnClass: 'btn-warning' }
+            };
+            
+            const config = typeConfig[type] || typeConfig['spell'];
+            const cardIcon = config.icon;
+            const cardColor = config.color;
+            const btnClass = config.btnClass;
             
             let html = `
                 <div class="alert alert-success" role="alert">

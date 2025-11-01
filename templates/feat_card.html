@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ feat.name }} - Feat Card</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --dnd-brown: #8B4513;
+            --dnd-amber: #FFC107;
+            --dnd-orange: #FF8C00;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        
+        .feat-card {
+            max-width: 500px;
+            margin: 0 auto;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--dnd-amber) 0%, var(--dnd-orange) 100%);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .feat-title {
+            font-size: 1.75rem;
+            font-weight: bold;
+            margin: 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .feat-subtitle {
+            font-style: italic;
+            opacity: 0.9;
+            margin: 0.5rem 0 0 0;
+        }
+        
+        .description-section {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--dnd-amber);
+        }
+        
+        .section-title {
+            color: var(--dnd-orange);
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .prerequisite-badge {
+            background: rgba(255, 140, 0, 0.1);
+            border: 1px solid rgba(255, 140, 0, 0.3);
+            border-radius: 5px;
+            padding: 0.5rem 0.75rem;
+            margin: 0.5rem 0;
+            display: inline-block;
+            font-weight: bold;
+            color: var(--dnd-orange);
+        }
+        
+        .feat-description {
+            background: rgba(255, 193, 7, 0.1);
+            border-left: 4px solid var(--dnd-amber);
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-radius: 0 5px 5px 0;
+            line-height: 1.6;
+        }
+        
+        .ability-improvement {
+            background: rgba(255, 140, 0, 0.1);
+            border: 1px solid rgba(255, 140, 0, 0.3);
+            border-radius: 5px;
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+        }
+        
+        .btn-download {
+            background: linear-gradient(135deg, var(--dnd-amber) 0%, var(--dnd-orange) 100%);
+            border: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center mb-3">
+            <div class="col-auto">
+                <a href="/" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Back to Home
+                </a>
+                <a href="/feat/{{ feat.index }}/pdf" class="btn btn-download ms-2">
+                    <i class="bi bi-filetype-pdf me-1"></i>Download PDF
+                </a>
+            </div>
+        </div>
+        
+        <div class="card feat-card">
+            <div class="card-header">
+                <h1 class="feat-title">{{ feat.name }}</h1>
+                <p class="feat-subtitle">Feat</p>
+            </div>
+            
+            <div class="card-body">
+                {% if feat.prerequisites %}
+                <div class="description-section">
+                    <div class="section-title">Prerequisites</div>
+                    <div>
+                        {% for prereq in feat.prerequisites %}
+                        <div class="prerequisite-badge">
+                            {% if prereq.ability_score %}
+                            {{ prereq.ability_score.name }} {{ prereq.minimum_score }}
+                            {% elif prereq.proficiency %}
+                            {{ prereq.proficiency.name }}
+                            {% elif prereq.spell %}
+                            {{ prereq.spell.name }}
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if feat.desc %}
+                <div class="description-section">
+                    <div class="section-title">Description</div>
+                    <div class="feat-description">
+                        {% for desc in feat.desc %}
+                        <p class="mb-2">{{ desc }}</p>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if feat.ability_score_increases %}
+                <div class="description-section">
+                    <div class="section-title">Ability Score Improvements</div>
+                    {% for increase in feat.ability_score_increases %}
+                    <div class="ability-improvement">
+                        <strong>{{ increase.ability_score.name }}</strong> increases by {{ increase.bonus }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -87,6 +87,347 @@ def monster_card_pdf(monster_index):
     except requests.exceptions.RequestException as e:
         return jsonify({"error": f"Failed to fetch monster: {str(e)}"}), 404
 
+@app.route('/equipment/<equipment_index>')
+def equipment_card(equipment_index):
+    try:
+        response = requests.get(f"{DND_API_BASE}/equipment/{equipment_index}")
+        response.raise_for_status()
+        equipment = response.json()
+        return render_template('equipment_card.html', equipment=equipment)
+    except requests.exceptions.RequestException as e:
+        return jsonify({"error": f"Failed to fetch equipment: {str(e)}"}), 404
+
+@app.route('/equipment/<equipment_index>/pdf')
+def equipment_card_pdf(equipment_index):
+    try:
+        response = requests.get(f"{DND_API_BASE}/equipment/{equipment_index}")
+        response.raise_for_status()
+        equipment = response.json()
+        
+        html_string = render_template('equipment_card.html', equipment=equipment)
+        pdf_buffer = io.BytesIO()
+        
+        font_config = FontConfiguration()
+        html = HTML(string=html_string)
+        css = CSS(string=get_card_css())
+        html.write_pdf(pdf_buffer, stylesheets=[css], font_config=font_config)
+        
+        pdf_buffer.seek(0)
+        
+        return send_file(
+            pdf_buffer,
+            as_attachment=True,
+            download_name=f"{equipment['name']}_card.pdf",
+            mimetype='application/pdf'
+        )
+    except requests.exceptions.RequestException as e:
+        return jsonify({"error": f"Failed to fetch equipment: {str(e)}"}), 404
+
+@app.route('/magic-items/<item_index>')
+def magic_item_card(item_index):
+    try:
+        response = requests.get(f"{DND_API_BASE}/magic-items/{item_index}")
+        response.raise_for_status()
+        magic_item = response.json()
+        return render_template('magic_item_card.html', magic_item=magic_item)
+    except requests.exceptions.RequestException as e:
+        return jsonify({"error": f"Failed to fetch magic item: {str(e)}"}), 404
+
+@app.route('/magic-items/<item_index>/pdf')
+def magic_item_card_pdf(item_index):
+    try:
+        response = requests.get(f"{DND_API_BASE}/magic-items/{item_index}")
+        response.raise_for_status()
+        magic_item = response.json()
+        
+        html_string = render_template('magic_item_card.html', magic_item=magic_item)
+        pdf_buffer = io.BytesIO()
+        
+        font_config = FontConfiguration()
+        html = HTML(string=html_string)
+        css = CSS(string=get_card_css())
+        html.write_pdf(pdf_buffer, stylesheets=[css], font_config=font_config)
+        
+        pdf_buffer.seek(0)
+        
+        return send_file(
+            pdf_buffer,
+            as_attachment=True,
+            download_name=f"{magic_item['name']}_card.pdf",
+            mimetype='application/pdf'
+        )
+    except requests.exceptions.RequestException as e:
+        return jsonify({"error": f"Failed to fetch magic item: {str(e)}"}), 404
+
+@app.route('/class/<class_index>')
+def class_card(class_index):
+    try:
+        response = requests.get(f"{DND_API_BASE}/classes/{class_index}")
+        response.raise_for_status()
+        class_data = response.json()
+        return render_template('class_card.html', class_data=class_data)
+    except requests.exceptions.RequestException as e:
+        return jsonify({"error": f"Failed to fetch class: {str(e)}"}), 404
+
+@app.route('/class/<class_index>/pdf')
+def class_card_pdf(class_index):
+    try:
+        response = requests.get(f"{DND_API_BASE}/classes/{class_index}")
+        response.raise_for_status()
+        class_data = response.json()
+        
+        html_string = render_template('class_card.html', class_data=class_data)
+        pdf_buffer = io.BytesIO()
+        
+        font_config = FontConfiguration()
+        html = HTML(string=html_string)
+        css = CSS(string=get_card_css())
+        html.write_pdf(pdf_buffer, stylesheets=[css], font_config=font_config)
+        
+        pdf_buffer.seek(0)
+        
+        return send_file(
+            pdf_buffer,
+            as_attachment=True,
+            download_name=f"{class_data['name']}_card.pdf",
+            mimetype='application/pdf'
+        )
+    except requests.exceptions.RequestException as e:
+        return jsonify({"error": f"Failed to fetch class: {str(e)}"}), 404
+
+@app.route('/race/<race_index>')
+def race_card(race_index):
+    try:
+        response = requests.get(f"{DND_API_BASE}/races/{race_index}")
+        response.raise_for_status()
+        race = response.json()
+        return render_template('race_card.html', race=race)
+    except requests.exceptions.RequestException as e:
+        return jsonify({"error": f"Failed to fetch race: {str(e)}"}), 404
+
+@app.route('/race/<race_index>/pdf')
+def race_card_pdf(race_index):
+    try:
+        response = requests.get(f"{DND_API_BASE}/races/{race_index}")
+        response.raise_for_status()
+        race = response.json()
+        
+        html_string = render_template('race_card.html', race=race)
+        pdf_buffer = io.BytesIO()
+        
+        font_config = FontConfiguration()
+        html = HTML(string=html_string)
+        css = CSS(string=get_card_css())
+        html.write_pdf(pdf_buffer, stylesheets=[css], font_config=font_config)
+        
+        pdf_buffer.seek(0)
+        
+        return send_file(
+            pdf_buffer,
+            as_attachment=True,
+            download_name=f"{race['name']}_card.pdf",
+            mimetype='application/pdf'
+        )
+    except requests.exceptions.RequestException as e:
+        return jsonify({"error": f"Failed to fetch race: {str(e)}"}), 404
+
+@app.route('/background/<background_index>')
+def background_card(background_index):
+    try:
+        response = requests.get(f"{DND_API_BASE}/backgrounds/{background_index}")
+        response.raise_for_status()
+        background = response.json()
+        return render_template('background_card.html', background=background)
+    except requests.exceptions.RequestException as e:
+        return jsonify({"error": f"Failed to fetch background: {str(e)}"}), 404
+
+@app.route('/background/<background_index>/pdf')
+def background_card_pdf(background_index):
+    try:
+        response = requests.get(f"{DND_API_BASE}/backgrounds/{background_index}")
+        response.raise_for_status()
+        background = response.json()
+        
+        html_string = render_template('background_card.html', background=background)
+        pdf_buffer = io.BytesIO()
+        
+        font_config = FontConfiguration()
+        html = HTML(string=html_string)
+        css = CSS(string=get_card_css())
+        html.write_pdf(pdf_buffer, stylesheets=[css], font_config=font_config)
+        
+        pdf_buffer.seek(0)
+        
+        return send_file(
+            pdf_buffer,
+            as_attachment=True,
+            download_name=f"{background['name']}_card.pdf",
+            mimetype='application/pdf'
+        )
+    except requests.exceptions.RequestException as e:
+        return jsonify({"error": f"Failed to fetch background: {str(e)}"}), 404
+
+@app.route('/feat/<feat_index>')
+def feat_card(feat_index):
+    try:
+        response = requests.get(f"{DND_API_BASE}/feats/{feat_index}")
+        response.raise_for_status()
+        feat = response.json()
+        return render_template('feat_card.html', feat=feat)
+    except requests.exceptions.RequestException as e:
+        return jsonify({"error": f"Failed to fetch feat: {str(e)}"}), 404
+
+@app.route('/feat/<feat_index>/pdf')
+def feat_card_pdf(feat_index):
+    try:
+        response = requests.get(f"{DND_API_BASE}/feats/{feat_index}")
+        response.raise_for_status()
+        feat = response.json()
+        
+        html_string = render_template('feat_card.html', feat=feat)
+        pdf_buffer = io.BytesIO()
+        
+        font_config = FontConfiguration()
+        html = HTML(string=html_string)
+        css = CSS(string=get_card_css())
+        html.write_pdf(pdf_buffer, stylesheets=[css], font_config=font_config)
+        
+        pdf_buffer.seek(0)
+        
+        return send_file(
+            pdf_buffer,
+            as_attachment=True,
+            download_name=f"{feat['name']}_card.pdf",
+            mimetype='application/pdf'
+        )
+    except requests.exceptions.RequestException as e:
+        return jsonify({"error": f"Failed to fetch feat: {str(e)}"}), 404
+
+# Hint endpoints
+@app.route('/classes/')
+def classes_list():
+    try:
+        response = requests.get(f"{DND_API_BASE}/classes")
+        response.raise_for_status()
+        data = response.json()
+        return jsonify(data)
+    except requests.exceptions.RequestException as e:
+        return jsonify({"error": f"Failed to fetch classes: {str(e)}"}), 500
+
+@app.route('/features/')
+def features_list():
+    try:
+        response = requests.get(f"{DND_API_BASE}/features")
+        response.raise_for_status()
+        data = response.json()
+        return jsonify(data)
+    except requests.exceptions.RequestException as e:
+        return jsonify({"error": f"Failed to fetch features: {str(e)}"}), 500
+
+@app.route('/spells/')
+def spells_list():
+    name = request.args.get('name')
+    try:
+        response = requests.get(f"{DND_API_BASE}/spells")
+        response.raise_for_status()
+        data = response.json()
+        
+        if name:
+            # Filter by name if provided
+            filtered_results = []
+            if 'results' in data:
+                for spell in data['results']:
+                    if name.lower().replace('+', ' ') in spell['name'].lower():
+                        filtered_results.append(spell)
+            data['results'] = filtered_results
+        
+        return jsonify(data)
+    except requests.exceptions.RequestException as e:
+        return jsonify({"error": f"Failed to fetch spells: {str(e)}"}), 500
+
+@app.route('/equipment/')
+def equipment_list():
+    try:
+        response = requests.get(f"{DND_API_BASE}/equipment")
+        response.raise_for_status()
+        data = response.json()
+        return jsonify(data)
+    except requests.exceptions.RequestException as e:
+        return jsonify({"error": f"Failed to fetch equipment: {str(e)}"}), 500
+
+@app.route('/magic-items/')
+def magic_items_list():
+    try:
+        response = requests.get(f"{DND_API_BASE}/magic-items")
+        response.raise_for_status()
+        data = response.json()
+        return jsonify(data)
+    except requests.exceptions.RequestException as e:
+        return jsonify({"error": f"Failed to fetch magic items: {str(e)}"}), 500
+
+@app.route('/races/')
+def races_list():
+    try:
+        response = requests.get(f"{DND_API_BASE}/races")
+        response.raise_for_status()
+        data = response.json()
+        return jsonify(data)
+    except requests.exceptions.RequestException as e:
+        return jsonify({"error": f"Failed to fetch races: {str(e)}"}), 500
+
+@app.route('/backgrounds/')
+def backgrounds_list():
+    try:
+        response = requests.get(f"{DND_API_BASE}/backgrounds")
+        response.raise_for_status()
+        data = response.json()
+        return jsonify(data)
+    except requests.exceptions.RequestException as e:
+        return jsonify({"error": f"Failed to fetch backgrounds: {str(e)}"}), 500
+
+@app.route('/feats/')
+def feats_list():
+    try:
+        response = requests.get(f"{DND_API_BASE}/feats")
+        response.raise_for_status()
+        data = response.json()
+        return jsonify(data)
+    except requests.exceptions.RequestException as e:
+        return jsonify({"error": f"Failed to fetch feats: {str(e)}"}), 500
+
+@app.route('/browse/<content_type>')
+def browse_content(content_type):
+    """
+    Browse all available content of a specific type
+    Supports: spells, monsters, equipment, magic-items, classes, races, backgrounds, feats
+    """
+    endpoint_map = {
+        'spells': 'spells',
+        'monsters': 'monsters', 
+        'equipment': 'equipment',
+        'magic-items': 'magic-items',
+        'classes': 'classes',
+        'races': 'races',
+        'backgrounds': 'backgrounds',
+        'feats': 'feats'
+    }
+    
+    if content_type not in endpoint_map:
+        return jsonify({"error": "Invalid content type"}), 400
+        
+    try:
+        response = requests.get(f"{DND_API_BASE}/{endpoint_map[content_type]}")
+        response.raise_for_status()
+        data = response.json()
+        
+        # Add metadata about the content type
+        data['content_type'] = content_type
+        data['total_count'] = len(data.get('results', []))
+        
+        return jsonify(data)
+    except requests.exceptions.RequestException as e:
+        return jsonify({"error": f"Failed to fetch {content_type}: {str(e)}"}), 500
+
 @app.route('/search')
 def search():
     query = request.args.get('q', '')
@@ -96,10 +437,20 @@ def search():
         return jsonify({"results": []})
     
     try:
-        if card_type == 'spell':
-            response = requests.get(f"{DND_API_BASE}/spells")
-        else:
-            response = requests.get(f"{DND_API_BASE}/monsters")
+        # Map card types to API endpoints
+        endpoint_map = {
+            'spell': 'spells',
+            'monster': 'monsters',
+            'equipment': 'equipment',
+            'magic-item': 'magic-items',
+            'class': 'classes',
+            'race': 'races',
+            'background': 'backgrounds',
+            'feat': 'feats'
+        }
+        
+        endpoint = endpoint_map.get(card_type, 'spells')
+        response = requests.get(f"{DND_API_BASE}/{endpoint}")
         
         response.raise_for_status()
         data = response.json()

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ race.name }} - Race Card</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --dnd-brown: #8B4513;
+            --dnd-emerald: #50C878;
+            --dnd-forest: #228B22;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        
+        .race-card {
+            max-width: 600px;
+            margin: 0 auto;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--dnd-emerald) 0%, var(--dnd-forest) 100%);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .race-title {
+            font-size: 1.75rem;
+            font-weight: bold;
+            margin: 0;
+        }
+        
+        .race-subtitle {
+            font-style: italic;
+            opacity: 0.9;
+            margin: 0.5rem 0 0 0;
+        }
+        
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+        
+        .stat-label {
+            font-weight: bold;
+            color: var(--dnd-emerald);
+        }
+        
+        .stat-value {
+            text-align: right;
+        }
+        
+        .description-section {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--dnd-emerald);
+        }
+        
+        .section-title {
+            color: var(--dnd-emerald);
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .ability-bonus {
+            background: rgba(80, 200, 120, 0.1);
+            border: 1px solid rgba(80, 200, 120, 0.3);
+            border-radius: 5px;
+            padding: 0.25rem 0.5rem;
+            margin: 0.25rem;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+        
+        .trait-item {
+            background: rgba(34, 139, 34, 0.1);
+            border-left: 4px solid var(--dnd-forest);
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .trait-name {
+            font-weight: bold;
+            color: var(--dnd-forest);
+            margin-bottom: 0.25rem;
+        }
+        
+        .languages {
+            background: rgba(80, 200, 120, 0.1);
+            border: 1px solid rgba(80, 200, 120, 0.3);
+            border-radius: 5px;
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+        }
+        
+        .btn-download {
+            background: linear-gradient(135deg, var(--dnd-emerald) 0%, var(--dnd-forest) 100%);
+            border: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(80, 200, 120, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center mb-3">
+            <div class="col-auto">
+                <a href="/" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Back to Home
+                </a>
+                <a href="/race/{{ race.index }}/pdf" class="btn btn-download text-white ms-2">
+                    <i class="bi bi-filetype-pdf me-1"></i>Download PDF
+                </a>
+            </div>
+        </div>
+        
+        <div class="card race-card">
+            <div class="card-header">
+                <h1 class="race-title">{{ race.name }}</h1>
+                <p class="race-subtitle">Race</p>
+            </div>
+            
+            <div class="card-body">
+                {% if race.size %}
+                <div class="stat-row">
+                    <span class="stat-label">Size</span>
+                    <span class="stat-value">{{ race.size }}</span>
+                </div>
+                {% endif %}
+                
+                {% if race.speed %}
+                <div class="stat-row">
+                    <span class="stat-label">Speed</span>
+                    <span class="stat-value">{{ race.speed }} feet</span>
+                </div>
+                {% endif %}
+                
+                {% if race.age %}
+                <div class="description-section">
+                    <div class="section-title">Age</div>
+                    <p>{{ race.age }}</p>
+                </div>
+                {% endif %}
+                
+                {% if race.alignment %}
+                <div class="description-section">
+                    <div class="section-title">Alignment</div>
+                    <p>{{ race.alignment }}</p>
+                </div>
+                {% endif %}
+                
+                {% if race.size_description %}
+                <div class="description-section">
+                    <div class="section-title">Size</div>
+                    <p>{{ race.size_description }}</p>
+                </div>
+                {% endif %}
+                
+                {% if race.ability_bonuses %}
+                <div class="description-section">
+                    <div class="section-title">Ability Score Increase</div>
+                    <div>
+                        {% for bonus in race.ability_bonuses %}
+                        <span class="ability-bonus">
+                            {{ bonus.ability_score.name }} +{{ bonus.bonus }}
+                        </span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if race.languages %}
+                <div class="description-section">
+                    <div class="section-title">Languages</div>
+                    <div class="languages">
+                        {% for language in race.languages %}
+                        {{ language.name }}{% if not loop.last %}, {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if race.language_desc %}
+                <div class="description-section">
+                    <div class="section-title">Language Description</div>
+                    <p>{{ race.language_desc }}</p>
+                </div>
+                {% endif %}
+                
+                {% if race.traits %}
+                <div class="description-section">
+                    <div class="section-title">Racial Traits</div>
+                    {% for trait in race.traits %}
+                    <div class="trait-item">
+                        <div class="trait-name">{{ trait.name }}</div>
+                        <div class="small">{{ trait.url | replace('/api/traits/', '') | title }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                
+                {% if race.starting_proficiencies %}
+                <div class="description-section">
+                    <div class="section-title">Starting Proficiencies</div>
+                    <div>
+                        {% for prof in race.starting_proficiencies %}
+                        <span class="ability-bonus">{{ prof.name }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if race.subraces %}
+                <div class="description-section">
+                    <div class="section-title">Subraces</div>
+                    <div>
+                        {% for subrace in race.subraces %}
+                        <span class="ability-bonus">{{ subrace.name }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

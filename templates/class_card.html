@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ class_data.name }} - Class Card</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --dnd-brown: #8B4513;
+            --dnd-red: #DC3545;
+            --dnd-green: #198754;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        
+        .class-card {
+            max-width: 600px;
+            margin: 0 auto;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--dnd-red) 0%, #C82333 100%);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .class-title {
+            font-size: 1.75rem;
+            font-weight: bold;
+            margin: 0;
+        }
+        
+        .class-subtitle {
+            font-style: italic;
+            opacity: 0.9;
+            margin: 0.5rem 0 0 0;
+        }
+        
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+        
+        .stat-label {
+            font-weight: bold;
+            color: var(--dnd-red);
+        }
+        
+        .stat-value {
+            text-align: right;
+        }
+        
+        .description-section {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--dnd-red);
+        }
+        
+        .section-title {
+            color: var(--dnd-red);
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .proficiency-item {
+            background: rgba(220, 53, 69, 0.1);
+            border: 1px solid rgba(220, 53, 69, 0.3);
+            border-radius: 5px;
+            padding: 0.25rem 0.5rem;
+            margin: 0.25rem;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+        
+        .starting-equipment {
+            background: rgba(25, 135, 84, 0.1);
+            border-left: 4px solid var(--dnd-green);
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+        }
+        
+        .btn-download {
+            background: linear-gradient(135deg, var(--dnd-red) 0%, #C82333 100%);
+            border: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center mb-3">
+            <div class="col-auto">
+                <a href="/" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Back to Home
+                </a>
+                <a href="/class/{{ class_data.index }}/pdf" class="btn btn-download text-white ms-2">
+                    <i class="bi bi-filetype-pdf me-1"></i>Download PDF
+                </a>
+            </div>
+        </div>
+        
+        <div class="card class-card">
+            <div class="card-header">
+                <h1 class="class-title">{{ class_data.name }}</h1>
+                <p class="class-subtitle">Class</p>
+            </div>
+            
+            <div class="card-body">
+                <div class="stat-row">
+                    <span class="stat-label">Hit Die</span>
+                    <span class="stat-value">d{{ class_data.hit_die }}</span>
+                </div>
+                
+                {% if class_data.primary_ability %}
+                <div class="stat-row">
+                    <span class="stat-label">Primary Ability</span>
+                    <span class="stat-value">
+                        {% for ability in class_data.primary_ability %}
+                        {{ ability.name }}{% if not loop.last %}, {% endif %}
+                        {% endfor %}
+                    </span>
+                </div>
+                {% endif %}
+                
+                {% if class_data.saving_throw_proficiencies %}
+                <div class="description-section">
+                    <div class="section-title">Saving Throw Proficiencies</div>
+                    <div>
+                        {% for save in class_data.saving_throw_proficiencies %}
+                        <span class="proficiency-item">{{ save.name }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if class_data.proficiencies %}
+                <div class="description-section">
+                    <div class="section-title">Proficiencies</div>
+                    <div>
+                        {% for prof in class_data.proficiencies %}
+                        <span class="proficiency-item">{{ prof.name }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if class_data.starting_equipment %}
+                <div class="description-section">
+                    <div class="section-title">Starting Equipment</div>
+                    {% for equipment in class_data.starting_equipment %}
+                    <div class="starting-equipment">
+                        <strong>{{ equipment.equipment.name }}</strong>
+                        {% if equipment.quantity > 1 %} ({{ equipment.quantity }}){% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                
+                {% if class_data.class_levels %}
+                <div class="description-section">
+                    <div class="section-title">Class Features Overview</div>
+                    <p class="small text-muted">This class has {{ class_data.class_levels | length }} levels of progression with various features and abilities.</p>
+                </div>
+                {% endif %}
+                
+                {% if class_data.multi_classing %}
+                <div class="description-section">
+                    <div class="section-title">Multiclassing</div>
+                    {% if class_data.multi_classing.prerequisites %}
+                    <div><strong>Prerequisites:</strong> 
+                        {% for prereq in class_data.multi_classing.prerequisites %}
+                        {{ prereq.ability_score.name }} {{ prereq.minimum_score }}{% if not loop.last %}, {% endif %}
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    {% if class_data.multi_classing.proficiencies %}
+                    <div><strong>Proficiencies gained:</strong> 
+                        {% for prof in class_data.multi_classing.proficiencies %}
+                        {{ prof.name }}{% if not loop.last %}, {% endif %}
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+                
+                {% if class_data.spellcasting %}
+                <div class="description-section">
+                    <div class="section-title">Spellcasting</div>
+                    <div class="starting-equipment">
+                        <div><strong>Level:</strong> {{ class_data.spellcasting.level }}</div>
+                        <div><strong>Ability:</strong> {{ class_data.spellcasting.spellcasting_ability.name }}</div>
+                        {% if class_data.spellcasting.info %}
+                        {% for info in class_data.spellcasting.info %}
+                        <div><strong>{{ info.name }}:</strong> 
+                            {% for desc in info.desc %}
+                            {{ desc }}
+                            {% endfor %}
+                        </div>
+                        {% endfor %}
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if class_data.subclasses %}
+                <div class="description-section">
+                    <div class="section-title">Subclasses</div>
+                    <div>
+                        {% for subclass in class_data.subclasses %}
+                        <span class="proficiency-item">{{ subclass.name }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
